@@ -1,0 +1,23 @@
+name: Build Mac
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o orbita-mac.zip -d mac
+          mkdir -p mac/assets
+          cp app/src/main/assets/* mac/assets/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: cd mac && npm install && npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbita-mac-app
+          path: mac/dist/*.zip
