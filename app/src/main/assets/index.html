@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Орбита</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="address.js"></script><script defer src="sky.js"></script><script defer src="ui.js"></script>
+</head><body>
+<header>
+<div class="row"><img src="logo.svg" width="27" alt=""><div id="tabs"></div><button data-action="new" title="Новая вкладка (Ctrl+T)"></button><button data-action="tabs" title="Все вкладки и поиск"></button></div>
+<nav>
+<button data-action="back" title="Назад"></button><button data-action="forward" title="Вперёд"></button>
+<button data-action="reload" title="Обновить (Ctrl+R)"></button><button data-action="home" title="На главную"></button>
+<form id="bar"><span id="status"></span><input id="url" autocomplete="off" spellcheck="false" placeholder="Поиск или адрес сайта" aria-label="Адрес" enterkeyhint="go"><button type="button" data-action="star" title="Добавить в закладки (Ctrl+D)"></button></form>
+<button data-action="split" title="Два сайта"></button>
+<button data-action="downloads" title="Загрузки и файлы (Ctrl+J)"></button>
+<button data-action="shield" title="Защита" aria-label="Защита от рекламы и трекеров"></button>
+<button data-action="bookmarks" title="Закладки (Ctrl+B)"></button><button data-action="history" title="История (Ctrl+H)"></button><button data-action="menu" title="Меню"></button>
+</nav>
+</header>
+<form id="finder" hidden><input type="search" placeholder="Найти на странице" aria-label="Поиск на странице" autocomplete="off"><small></small>
+<button type="button" title="Предыдущее" data-icon="up"></button><button type="submit" title="Следующее" data-icon="down"></button><button type="button" data-icon="close" title="Закрыть поиск"></button></form>
+<main>
+<img id="wall" hidden alt="">
+<div id="stage" hidden>
+<div class="pane"><button></button><div></div></div>
+<div class="pane"><button></button><div></div></div>
+<div id="divider" role="separator" aria-label="Размер двух окон" tabindex="0" aria-valuemin="25" aria-valuemax="75" title="Потяните для изменения размера. Двойное нажатие делит экран поровну"></div>
+</div>
+<canvas></canvas>
+<section id="home">
+<h1><img src="logo.svg" alt="">Орбита</h1>
+<form id="search"><button id="engine" type="button" title="Выбрать поисковик"></button><input id="query" type="search" autocomplete="off" placeholder="Найти в интернете или ввести адрес" aria-label="Поиск"><button data-icon="go" title="Перейти"></button></form>
+<div id="links"></div><small id="privateNote" hidden>Инкогнито · История и вкладки не сохраняются. Загруженные файлы останутся.</small>
+</section>
+<section id="failed" hidden><h2>Не удалось открыть страницу</h2><p></p><button data-action="retry">Повторить</button></section>
+<footer><div><b id="time"></b><span id="date"></span></div><button data-action="settings" title="Настроить">Настроить</button></footer>
+</main>
+<dialog><div class="heading"><h2></h2><button data-icon="close" title="Закрыть"></button></div><div id="list"></div></dialog>
+<div id="message" hidden></div>
+</body></html>
